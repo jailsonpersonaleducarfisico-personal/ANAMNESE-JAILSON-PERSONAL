@@ -197,12 +197,12 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:18px;line-he
 <div class="err" data-err="lgpd">É preciso autorizar o uso dos dados.</div>
 <div><label class="f" for="dataFicha">Data *</label><input id="dataFicha" type="date"></div>
 <div><label class="f">Assinatura <small>opcional</small></label><div class="sigbox"><canvas id="sig" aria-label="Área para assinar com o dedo"></canvas></div><p class="sighint">Assine com o dedo na área acima, em largura total.</p><button type="button" class="linkbtn" id="btnClearSig">🧹 Limpar assinatura</button></div>
+<div class="summary" id="codeBox" style="margin-top:18px;border-width:2px;background:#fff7ed;border:1px dashed #ea580c">
+<b>🔑 Código da ficha (para o Jailson montar seu treino)</b>
+<p style="margin:6px 0;font-size:14px">Gerado automaticamente ao preencher. Copie e envie junto com a ficha — ele cola no app dele e seus dados (inclusive seu WhatsApp) entram certinhos, sem digitar.</p>
+<div id="fichaCode" style="word-break:break-all;font-family:monospace;font-size:13px;background:#fff;border:1px solid #fed7aa;border-radius:10px;padding:10px">Preencha a ficha para gerar o código.</div>
 <h2 style="margin-top:18px">Resumo da ficha</h2>
 <div class="summary" id="summary">Preencha as etapas para visualizar o resumo completo.</div>
-<div class="summary" id="codeBox" style="margin-top:12px;background:#fff7ed;border:1px dashed #ea580c">
-<b>🔑 Código da ficha (para o Jailson montar seu treino)</b>
-<p style="margin:6px 0;font-size:14px">Copie e envie junto com a ficha. Ele cola no app dele e seus dados entram certinhos.</p>
-<div id="fichaCode" style="word-break:break-all;font-family:monospace;font-size:13px;background:#fff;border:1px solid #fed7aa;border-radius:10px;padding:10px">Preencha a ficha para gerar o código.</div>
 <button type="button" class="btn btn-dark" id="btnCopyCode">🔑 Copiar código da ficha</button>
 </div>
 <button type="button" class="btn btn-red" id="btnShareImg">🖼️ Compartilhar ficha em imagem</button>
@@ -212,7 +212,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:18px;line-he
 <button type="button" class="btn btn-ghost" id="btnCopy">📋 Copiar resumo em texto</button>
 </section>
 </form>
-<footer>Jailson Silva • Personal Trainer • <span id="crefFoot">CREF 8406-G/MA</span><br>anamnese-jailson-8</footer>
+<footer>Jailson Silva • Personal Trainer • <span id="crefFoot">CREF 8406-G/MA</span><br>anamnese-jailson-9</footer>
 </div>
 
 <div class="nav"><div class="navin">
@@ -231,7 +231,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:18px;line-he
 <div id="printArea"></div>
 <script>
 "use strict";
-const VERSION="anamnese-jailson-8";
+const VERSION="anamnese-jailson-9";
 const $=id=>document.getElementById(id);
 const HEALTH=[
  {id:"hipertensao",label:"Hipertensão arterial",ph:"Ex.: controlada com medicação, picos de pressão…"},
@@ -514,7 +514,7 @@ $("btnSharePdf").onclick=async()=>{if(!validAll())return;toast("Gerando PDF…")
 $("btnWhats").onclick=()=>{if(!validAll())return;
  const url="https://wa.me/"+WHATS+"?text="+encodeURIComponent(summaryText(collect()));
  window.open(url,"_blank");saveFicha(false)};
-$("btnCopyCode").onclick=async()=>{const d=collect();if(!d.nome){toast("Preencha seu nome primeiro");goTo(0);return}try{await navigator.clipboard.writeText(fichaCode(d));toast("Código copiado 🔑")}catch(e){toast("Não foi possível copiar")}};
+$("btnCopyCode").onclick=async()=>{const d=collect();if(!d.nome){toast("Preencha seu nome primeiro");goTo(0);return}try{await navigator.clipboard.writeText(fichaCode(d));toast("Código copiado 🔑")}catch(e){const r=document.createRange();r.selectNodeContents($("fichaCode"));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);toast("Código selecionado — toque em Copiar")}};
 $("btnCopy").onclick=async()=>{try{await navigator.clipboard.writeText(summaryText(collect()));toast("Resumo copiado ✅")}catch(e){toast("Não foi possível copiar")}};
 function getFichas(){try{return JSON.parse(localStorage.getItem(FICHAS_KEY)||"[]")}catch(e){return[]}}
 function saveFicha(notify=true){const d=collect();if(!d.nome){toast("Informe o nome do aluno");goTo(0);return}
