@@ -1,6 +1,6 @@
 {
-  "version": "anamnese-jailson-4",
+  "version": "anamnese-jailson-5",
   "notes": [
-    "Logos originais do Jailson (imagens enviadas, sem redesenho): fundo preto no cabecalho, fundo branco na ficha imagem/PDF e icones do emblema."
+    "Removida a tela Ajustes do personal da interface publica: CREF e WhatsApp fixos no codigo, sem edicao pelo aluno."
   ]
 }

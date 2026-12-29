@@ -107,7 +107,6 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:18px;line-he
 </div>
 <div class="topbtns">
 <button type="button" id="btnSaved">📁 Fichas salvas <span id="savedCount"></span></button>
-<button type="button" id="btnSettings">⚙️ Ajustes</button>
 </div>
 </header>
 
@@ -193,7 +192,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:18px;line-he
 <button type="button" class="btn btn-ghost" id="btnCopy">📋 Copiar resumo em texto</button>
 </section>
 </form>
-<footer>Jailson Silva • Personal Trainer • <span id="crefFoot">CREF 8406-G/MA</span><br>anamnese-jailson-4</footer>
+<footer>Jailson Silva • Personal Trainer • <span id="crefFoot">CREF 8406-G/MA</span><br>anamnese-jailson-5</footer>
 </div>
 
 <div class="nav"><div class="navin">
@@ -208,19 +207,11 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:18px;line-he
 <button class="btn btn-dark" id="btnCloseSaved" type="button">Fechar</button>
 </div></div>
 
-<div class="modal" id="settingsModal"><div class="modalbox">
-<h2>⚙️ Ajustes do personal</h2>
-<label class="f" for="cfgCref">Registro CREF exibido</label><input id="cfgCref">
-<label class="f" for="cfgWhats">WhatsApp do personal (DDD + número)</label><input id="cfgWhats" inputmode="tel">
-<button class="btn btn-red" id="btnSaveCfg" type="button">Salvar ajustes</button>
-<button class="btn btn-ghost" id="btnCloseCfg" type="button">Fechar</button>
-</div></div>
-
 <div id="toast"></div>
 <div id="printArea"></div>
 <script>
 "use strict";
-const VERSION="anamnese-jailson-4";
+const VERSION="anamnese-jailson-5";
 const $=id=>document.getElementById(id);
 const HEALTH=[
  {id:"hipertensao",label:"Hipertensão arterial",ph:"Ex.: controlada com medicação, picos de pressão…"},
@@ -245,16 +236,16 @@ const LIFE=[
 const OBJECTIVES=["🔥 Emagrecimento","💪 Hipertrofia","🏃 Condicionamento físico","❤️ Saúde e qualidade de vida","🧘 Mobilidade e postura","🏋️ Força"];
 const STEP_NAMES=["Aluno","Saúde","Família","Vida","Objetivos","Envio"];
 let step=0;const answers={};let objectives=new Set();let sigDirty=false;
-const CFG_KEY="anamneseJailsonCfg",DRAFT_KEY="anamneseJailsonDraft",FICHAS_KEY="anamneseJailsonFichas";
-let cfg={cref:"CREF 8406-G/MA",whats:"5599991981008"};
-try{Object.assign(cfg,JSON.parse(localStorage.getItem(CFG_KEY)||"{}"))}catch(e){}
+const DRAFT_KEY="anamneseJailsonDraft",FICHAS_KEY="anamneseJailsonFichas";
+/* Dados do personal fixos no código — sem tela de ajustes para o aluno */
+const CREF="CREF 8406-G/MA",WHATS="5599991981008";
+try{localStorage.removeItem("anamneseJailsonCfg")}catch(e){}
 function toast(m){const t=$("toast");t.textContent=m;t.classList.add("on");setTimeout(()=>t.classList.remove("on"),2600)}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function num(v){const n=parseFloat(String(v||"").replace(",","."));return isFinite(n)?n:null}
 function fmtDate(iso){if(!iso)return"";const[y,m,d]=iso.split("-");return d+"/"+m+"/"+y}
 function ageFrom(iso){if(!iso)return null;const b=new Date(iso+"T12:00:00"),t=new Date();let a=t.getFullYear()-b.getFullYear();const m=t.getMonth()-b.getMonth();if(m<0||(m===0&&t.getDate()<b.getDate()))a--;return a}
 function imcCalc(){const p=num($("peso").value),a=num($("altura").value);if(!p||!a)return null;const v=p/Math.pow(a/100,2);let c=v<18.5?"Abaixo do peso":v<25?"Peso normal":v<30?"Sobrepeso":v<35?"Obesidade grau I":v<40?"Obesidade grau II":"Obesidade grau III";return{v,c}}
-function applyCfg(){$("crefBadge").textContent=cfg.cref;$("crefFoot").textContent=cfg.cref;const d=cfg.whats.replace(/\D/g,"");const disp=d.length>=12?"("+d.slice(2,4)+") "+d.slice(4,9)+"-"+d.slice(9):cfg.whats;$("phoneLink").textContent="WhatsApp "+disp;$("phoneLink").href="https://wa.me/"+d}
 function buildQuestions(box,items,withDetail){
  items.forEach(it=>{
   const div=document.createElement("div");div.className="q";div.id="q_"+it.id;
@@ -320,7 +311,7 @@ function collect(){
 }
 function summaryText(d){
  const L=[];L.push("FICHA DE ANAMNESE — JAILSON SILVA PERSONAL TRAINER");
- L.push("Força, segurança e constância. • "+cfg.cref);L.push("");
+ L.push("Força, segurança e constância. • "+CREF);L.push("");
  L.push("1) ALUNO");L.push("Nome: "+(d.nome||"—"));
  L.push("Nascimento: "+fmtDate(d.nasc)+(d.idade!=null?" ("+d.idade+" anos)":"")+" • Sexo: "+(d.sexo||"—"));
  L.push("WhatsApp: "+(d.fone||"—"));
@@ -407,7 +398,7 @@ async function makeCard(){
  x.textAlign="center";
  if(!logoOk){x.fillStyle="#fff";x.font="800 54px system-ui,sans-serif";x.fillText("JAILSON SILVA",W/2,150)}
  x.fillStyle="#fca5a5";x.font="italic 36px system-ui,sans-serif";x.fillText("Força, segurança e constância.",W/2,logoOk?492:216);
- x.fillStyle="#cbd5e1";x.font="30px system-ui,sans-serif";x.fillText(cfg.cref,W/2,logoOk?538:262);
+ x.fillStyle="#cbd5e1";x.font="30px system-ui,sans-serif";x.fillText(CREF,W/2,logoOk?538:262);
  x.textAlign="left";
  x.fillStyle="rgba(255,255,255,.96)";x.beginPath();x.roundRect(40,570,W-80,H-660,36);x.fill();
  x.fillStyle="#111827";let y=636;
@@ -456,7 +447,7 @@ $("btnSharePdf").onclick=async()=>{if(!validAll())return;toast("Gerando PDF…")
   const shared=await shareFile(new Blob([pdf],{type:"application/pdf"}),"ficha-anamnese-jailson.pdf","Ficha de anamnese — Jailson Silva");
   toast(shared?"PDF pronto para enviar ✅":"PDF baixado ✅")}catch(e){if(e.name!=="AbortError")toast("Não foi possível gerar o PDF")}};
 $("btnWhats").onclick=()=>{if(!validAll())return;
- const url="https://wa.me/"+cfg.whats.replace(/\D/g,"")+"?text="+encodeURIComponent(summaryText(collect()));
+ const url="https://wa.me/"+WHATS+"?text="+encodeURIComponent(summaryText(collect()));
  window.open(url,"_blank");saveFicha(false)};
 $("btnCopy").onclick=async()=>{try{await navigator.clipboard.writeText(summaryText(collect()));toast("Resumo copiado ✅")}catch(e){toast("Não foi possível copiar")}};
 function getFichas(){try{return JSON.parse(localStorage.getItem(FICHAS_KEY)||"[]")}catch(e){return[]}}
@@ -479,13 +470,9 @@ function renderSaved(){const arr=getFichas();const box=$("savedList");
 $("btnSaved").onclick=()=>{renderSaved();$("savedModal").classList.add("on")};
 $("btnCloseSaved").onclick=()=>$("savedModal").classList.remove("on");
 $("btnNew").onclick=()=>{localStorage.removeItem(DRAFT_KEY);location.reload()};
-$("btnSettings").onclick=()=>{$("cfgCref").value=cfg.cref;$("cfgWhats").value=cfg.whats;$("settingsModal").classList.add("on")};
-$("btnCloseCfg").onclick=()=>$("settingsModal").classList.remove("on");
-$("btnSaveCfg").onclick=()=>{cfg.cref=$("cfgCref").value.trim()||cfg.cref;cfg.whats=$("cfgWhats").value.replace(/\D/g,"")||cfg.whats;
- localStorage.setItem(CFG_KEY,JSON.stringify(cfg));applyCfg();renderSummary();$("settingsModal").classList.remove("on");toast("Ajustes salvos ✅")};
 $("btnDiscardDraft").onclick=()=>{localStorage.removeItem(DRAFT_KEY);location.reload()};
 /* init */
-applyCfg();$("dataFicha").value=new Date().toISOString().slice(0,10);updateSavedCount();
+$("dataFicha").value=new Date().toISOString().slice(0,10);updateSavedCount();
 try{const draft=JSON.parse(localStorage.getItem(DRAFT_KEY)||"null");
  if(draft&&(draft.nome||draft.fone)){applyData(draft);$("draftNote").classList.add("on");goTo(draft.step||0)}
  else goTo(0);
