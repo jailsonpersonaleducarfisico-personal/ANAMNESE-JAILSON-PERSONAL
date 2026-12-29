@@ -1,4 +1,4 @@
-const CACHE = "anamnese-jailson-v7";
+const CACHE = "anamnese-jailson-v8";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192-v7.png", "icon-512-v7.png", "icon-maskable-512-v7.png", "apple-touch-icon-v7.png", "logo-preta.jpg", "logo-branca.jpg", "og-image-v7.jpg", "favicon-v7.ico", "favicon-32-v7.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting()));
