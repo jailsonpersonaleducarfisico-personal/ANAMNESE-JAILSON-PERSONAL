@@ -197,14 +197,8 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:18px;line-he
 <div class="err" data-err="lgpd">É preciso autorizar o uso dos dados.</div>
 <div><label class="f" for="dataFicha">Data *</label><input id="dataFicha" type="date"></div>
 <div><label class="f">Assinatura <small>opcional</small></label><div class="sigbox"><canvas id="sig" aria-label="Área para assinar com o dedo"></canvas></div><p class="sighint">Assine com o dedo na área acima, em largura total.</p><button type="button" class="linkbtn" id="btnClearSig">🧹 Limpar assinatura</button></div>
-<div class="summary" id="codeBox" style="margin-top:18px;border-width:2px;background:#fff7ed;border:1px dashed #ea580c">
-<b>🔑 Código da ficha (para o Jailson montar seu treino)</b>
-<p style="margin:6px 0;font-size:14px">Gerado automaticamente ao preencher. Copie e envie junto com a ficha — ele cola no app dele e seus dados (inclusive seu WhatsApp) entram certinhos, sem digitar.</p>
-<div id="fichaCode" style="word-break:break-all;font-family:monospace;font-size:13px;background:#fff;border:1px solid #fed7aa;border-radius:10px;padding:10px">Preencha a ficha para gerar o código.</div>
 <h2 style="margin-top:18px">Resumo da ficha</h2>
 <div class="summary" id="summary">Preencha as etapas para visualizar o resumo completo.</div>
-<button type="button" class="btn btn-dark" id="btnCopyCode">🔑 Copiar código da ficha</button>
-</div>
 <button type="button" class="btn btn-red" id="btnShareImg">🖼️ Compartilhar ficha em imagem</button>
 <button type="button" class="btn btn-dark" id="btnSharePdf">📄 Compartilhar / baixar PDF</button>
 <button type="button" class="btn btn-green" id="btnWhats">📲 Enviar no WhatsApp do Jailson</button>
@@ -212,7 +206,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:18px;line-he
 <button type="button" class="btn btn-ghost" id="btnCopy">📋 Copiar resumo em texto</button>
 </section>
 </form>
-<footer>Jailson Silva • Personal Trainer • <span id="crefFoot">CREF 8406-G/MA</span><br>anamnese-jailson-9</footer>
+<footer>Jailson Silva • Personal Trainer • <span id="crefFoot">CREF 8406-G/MA</span><br>anamnese-jailson-10</footer>
 </div>
 
 <div class="nav"><div class="navin">
@@ -231,7 +225,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:18px;line-he
 <div id="printArea"></div>
 <script>
 "use strict";
-const VERSION="anamnese-jailson-9";
+const VERSION="anamnese-jailson-10";
 const $=id=>document.getElementById(id);
 const HEALTH=[
  {id:"hipertensao",label:"Hipertensão arterial",ph:"Ex.: controlada com medicação, picos de pressão…"},
@@ -352,36 +346,9 @@ function summaryText(d){
  L.push("• Declaração de veracidade: "+(d.termo?"confirmada":"pendente"));
  L.push("• Uso dos dados só pelo personal (LGPD): "+(d.lgpd?"autorizado":"pendente"));
  L.push("• Data: "+fmtDate(d.data)+" • Assinatura digital: "+(d.assinou?"sim":"não"));
- if(d.nome){L.push("");L.push("🔑 Código da ficha (cole no app Jailson Treino):");L.push(fichaCode(d))}
  return L.join("\n");
 }
-
-/* Codigo da ficha JAILSON1: dados essenciais p/ o app Jailson Treino importar */
-function b64urlEncode(str){const bytes=new TextEncoder().encode(str);let bin="";bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"")}
-function fichaChecksum(str){let h=0;for(let i=0;i<str.length;i++)h=(h*31+str.charCodeAt(i))>>>0;return h.toString(36)}
-function limitTags(d){
- const t=new Set();const txt=((d.dores||"")+" "+Object.entries(d.details||{}).map(([k,v])=>d.answers[k]==="Sim"?v:"").join(" ")).toLowerCase();
- if(/joelho|condromal/.test(txt)||d.answers.articulacoes==="Sim"&&/joelho/.test(txt))t.add("joelho");
- if(/ombro/.test(txt))t.add("ombro");
- if(/coluna|lombar|hérnia|hernia|escoliose/.test(txt)||d.answers.coluna==="Sim")t.add("coluna");
- if(/quadril/.test(txt))t.add("quadril");
- if(/tornozelo/.test(txt))t.add("tornozelo");
- if(/punho|cotovelo/.test(txt))t.add("punho");
- if(d.answers.hipertensao==="Sim")t.add("hipertensao");
- if(d.answers.diabetes==="Sim")t.add("diabetes");
- if(d.answers.cardiacas==="Sim")t.add("cardiaco");
- if(d.answers.respiratorias==="Sim")t.add("respiratorio");
- return[...t];
-}
-function fichaCode(d){
- const lim=[d.dores,...HEALTH.filter(it=>d.answers[it.id]==="Sim"&&d.details[it.id]).map(it=>it.label+": "+d.details[it.id])].filter(Boolean).join("; ").slice(0,400);
- const payload={v:1,n:d.nome,i:d.idade,p:d.peso,a:d.altura,f:d.fone,o:d.objetivos,d:parseInt(d.diasTreino)||3,
-  t:d.answers.treina||"",l:lim,g:limitTags(d)};
- const body=b64urlEncode(JSON.stringify(payload));
- return "JAILSON1."+body+"."+fichaChecksum(body);
-}
-function renderCode(){const d=collect();const el=$("fichaCode");if(el)el.textContent=d.nome?fichaCode(d):"Preencha a ficha para gerar o código."}
-function renderSummary(){$("summary").textContent=summaryText(collect());renderCode()}
+function renderSummary(){$("summary").textContent=summaryText(collect())}
 </script>
 <script>
 function saveDraft(){try{localStorage.setItem(DRAFT_KEY,JSON.stringify({...collect(),step}))}catch(e){}}
@@ -514,7 +481,6 @@ $("btnSharePdf").onclick=async()=>{if(!validAll())return;toast("Gerando PDF…")
 $("btnWhats").onclick=()=>{if(!validAll())return;
  const url="https://wa.me/"+WHATS+"?text="+encodeURIComponent(summaryText(collect()));
  window.open(url,"_blank");saveFicha(false)};
-$("btnCopyCode").onclick=async()=>{const d=collect();if(!d.nome){toast("Preencha seu nome primeiro");goTo(0);return}try{await navigator.clipboard.writeText(fichaCode(d));toast("Código copiado 🔑")}catch(e){const r=document.createRange();r.selectNodeContents($("fichaCode"));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);toast("Código selecionado — toque em Copiar")}};
 $("btnCopy").onclick=async()=>{try{await navigator.clipboard.writeText(summaryText(collect()));toast("Resumo copiado ✅")}catch(e){toast("Não foi possível copiar")}};
 function getFichas(){try{return JSON.parse(localStorage.getItem(FICHAS_KEY)||"[]")}catch(e){return[]}}
 function saveFicha(notify=true){const d=collect();if(!d.nome){toast("Informe o nome do aluno");goTo(0);return}
