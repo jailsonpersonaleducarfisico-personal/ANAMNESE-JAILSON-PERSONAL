@@ -6,9 +6,24 @@
 <title>Anamnese — Jailson Silva Personal Trainer</title>
 <meta name="description" content="Ficha de anamnese do aluno de Jailson Silva, Personal Trainer. Força, segurança e constância.">
 <meta name="theme-color" content="#0b0f1a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jailson Silva Personal Trainer">
+<meta property="og:title" content="Anamnese — Jailson Silva Personal Trainer">
+<meta property="og:description" content="Ficha de anamnese do aluno de Jailson Silva, Personal Trainer. Força, segurança e constância.">
+<meta property="og:url" content="https://jailsonpersonaleducarfisico-personal.github.io/ANAMNESE-JAILSON-PERSONAL/">
+<meta property="og:image" content="https://jailsonpersonaleducarfisico-personal.github.io/ANAMNESE-JAILSON-PERSONAL/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Logo Jailson Silva Personal Trainer — capacete espartano vermelho e halter">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Anamnese — Jailson Silva Personal Trainer">
+<meta name="twitter:description" content="Ficha de anamnese do aluno de Jailson Silva, Personal Trainer. Força, segurança e constância.">
+<meta name="twitter:image" content="https://jailsonpersonaleducarfisico-personal.github.io/ANAMNESE-JAILSON-PERSONAL/og-image.jpg">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="favicon.ico?v=6" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=6">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=6">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=6">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{--bg:#070b14;--card:#fff;--ink:#111827;--mut:#64748b;--red:#dc2626;--red2:#991b1b;--line:#e5e7eb;--ok:#16a34a;--warn:#b45309;--soft:#f8fafc}
@@ -59,9 +74,10 @@ input[readonly]{background:var(--soft);color:#334155}
 .check{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border:1px solid var(--line);border-radius:16px;padding:14px;margin:12px 0;cursor:pointer}
 .check input{width:24px;height:24px;flex:none;accent-color:var(--red);margin-top:1px}
 .check p{margin:0;font-size:15px;line-height:1.45}
-.sigbox{border:1.5px dashed #cbd5e1;border-radius:16px;background:#fff;overflow:hidden}
-canvas#sig{width:100%;height:150px;display:block;touch-action:none}
-.linkbtn{background:none;border:none;color:var(--red2);font-weight:700;cursor:pointer;padding:8px 0;font-size:14px}
+.sigbox{border:1.5px dashed #cbd5e1;border-radius:16px;background:#fff;overflow:hidden;width:100%}
+canvas#sig{width:100%;height:210px;display:block;touch-action:none;cursor:crosshair}
+.sighint{color:var(--mut);font-size:13px;margin:6px 0 0}
+.linkbtn{background:none;border:none;color:var(--red2);font-weight:700;cursor:pointer;padding:12px 4px;font-size:15px;min-height:44px}
 .summary{background:#0b0f1a;color:#e2e8f0;border-radius:18px;padding:18px;margin:16px 0;font-size:15px;line-height:1.55;white-space:pre-wrap;word-break:break-word}
 .summary b{color:#fca5a5}
 .btn{display:block;width:100%;padding:16px;border:none;border-radius:16px;font-size:17px;font-weight:800;cursor:pointer;margin:10px 0}
@@ -179,10 +195,8 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:18px;line-he
 <div class="err" data-err="termo">É preciso confirmar a declaração.</div>
 <label class="check"><input type="checkbox" id="lgpd"><p><b>Privacidade (LGPD):</b> autorizo o uso dos meus dados, inclusive de saúde, <b>somente pelo personal Jailson Silva</b> para montar e acompanhar meu treino. Nada é enviado para servidor: a ficha fica neste aparelho e só sai daqui quando eu compartilhar. *</p></label>
 <div class="err" data-err="lgpd">É preciso autorizar o uso dos dados.</div>
-<div class="grid2">
 <div><label class="f" for="dataFicha">Data *</label><input id="dataFicha" type="date"></div>
-<div><label class="f">Assinatura <small>opcional</small></label><div class="sigbox"><canvas id="sig"></canvas></div><button type="button" class="linkbtn" id="btnClearSig">Limpar assinatura</button></div>
-</div>
+<div><label class="f">Assinatura <small>opcional</small></label><div class="sigbox"><canvas id="sig" aria-label="Área para assinar com o dedo"></canvas></div><p class="sighint">Assine com o dedo na área acima, em largura total.</p><button type="button" class="linkbtn" id="btnClearSig">🧹 Limpar assinatura</button></div>
 <h2 style="margin-top:18px">Resumo da ficha</h2>
 <div class="summary" id="summary">Preencha as etapas para visualizar o resumo completo.</div>
 <button type="button" class="btn btn-red" id="btnShareImg">🖼️ Compartilhar ficha em imagem</button>
@@ -192,7 +206,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:18px;line-he
 <button type="button" class="btn btn-ghost" id="btnCopy">📋 Copiar resumo em texto</button>
 </section>
 </form>
-<footer>Jailson Silva • Personal Trainer • <span id="crefFoot">CREF 8406-G/MA</span><br>anamnese-jailson-5</footer>
+<footer>Jailson Silva • Personal Trainer • <span id="crefFoot">CREF 8406-G/MA</span><br>anamnese-jailson-6</footer>
 </div>
 
 <div class="nav"><div class="navin">
@@ -211,7 +225,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:18px;line-he
 <div id="printArea"></div>
 <script>
 "use strict";
-const VERSION="anamnese-jailson-5";
+const VERSION="anamnese-jailson-6";
 const $=id=>document.getElementById(id);
 const HEALTH=[
  {id:"hipertensao",label:"Hipertensão arterial",ph:"Ex.: controlada com medicação, picos de pressão…"},
@@ -367,15 +381,33 @@ $("termo").onchange=()=>{hideErr("termo");saveDraft();renderSummary()};
 $("lgpd").onchange=()=>{hideErr("lgpd");saveDraft();renderSummary()};
 $("fone").addEventListener("input",e=>{let d=e.target.value.replace(/\D/g,"").slice(0,11);
  e.target.value=d.length>6?"("+d.slice(0,2)+") "+d.slice(2,d.length>10?7:6)+"-"+d.slice(d.length>10?7:6):d.length>2?"("+d.slice(0,2)+") "+d.slice(2):d});
-/* assinatura */
-(function(){const c=$("sig"),x=c.getContext("2d");let draw=false;
- function size(){const r=c.getBoundingClientRect();c.width=r.width*2;c.height=300;x.lineWidth=4;x.lineCap="round";x.strokeStyle="#111827"}
- size();addEventListener("resize",size);
- function pos(e){const r=c.getBoundingClientRect();return[(e.clientX-r.left)*2,(e.clientY-r.top)*2]}
- c.addEventListener("pointerdown",e=>{draw=true;sigDirty=true;const[a,b]=pos(e);x.beginPath();x.moveTo(a,b);c.setPointerCapture(e.pointerId)});
- c.addEventListener("pointermove",e=>{if(!draw)return;const[a,b]=pos(e);x.lineTo(a,b);x.stroke()});
- c.addEventListener("pointerup",()=>{draw=false;saveDraft();renderSummary()});
- $("btnClearSig").onclick=()=>{x.clearRect(0,0,c.width,c.height);sigDirty=false;renderSummary();toast("Assinatura limpa")};
+/* assinatura — largura total, resolução pelo DPR, sem deformar o traço */
+(function(){const c=$("sig"),x=c.getContext("2d");let draw=false,last=null;
+ function style(){const dpr=Math.min(window.devicePixelRatio||1,3);
+  x.lineWidth=2.4*dpr;x.lineCap="round";x.lineJoin="round";x.strokeStyle="#111827";x.fillStyle="#111827"}
+ function size(){const r=c.getBoundingClientRect();
+  if(r.width<10||r.height<10)return; /* etapa oculta: espera ficar visível */
+  const dpr=Math.min(window.devicePixelRatio||1,3);
+  const w=Math.round(r.width*dpr),h=Math.round(r.height*dpr);
+  if(c.width===w&&c.height===h)return;
+  let keep=null;
+  if(sigDirty&&c.width>0&&c.height>0){keep=document.createElement("canvas");keep.width=c.width;keep.height=c.height;keep.getContext("2d").drawImage(c,0,0)}
+  c.width=w;c.height=h;style();
+  if(keep)x.drawImage(keep,0,0,w,h)}
+ size();
+ if(window.ResizeObserver)new ResizeObserver(size).observe(c);
+ addEventListener("resize",size);addEventListener("orientationchange",()=>setTimeout(size,150));
+ function pos(e){const r=c.getBoundingClientRect();
+  return[(e.clientX-r.left)*(c.width/r.width),(e.clientY-r.top)*(c.height/r.height)]}
+ function end(){if(!draw)return;draw=false;last=null;saveDraft();renderSummary()}
+ c.addEventListener("pointerdown",e=>{e.preventDefault();size();draw=true;sigDirty=true;
+  const[a,b]=pos(e);last=[a,b];x.beginPath();x.moveTo(a,b);x.lineTo(a+.1,b+.1);x.stroke();
+  try{c.setPointerCapture(e.pointerId)}catch(err){}});
+ c.addEventListener("pointermove",e=>{if(!draw)return;e.preventDefault();
+  const[a,b]=pos(e);x.beginPath();x.moveTo(last[0],last[1]);x.lineTo(a,b);x.stroke();last=[a,b]});
+ c.addEventListener("pointerup",end);
+ c.addEventListener("pointercancel",end);
+ $("btnClearSig").onclick=()=>{x.clearRect(0,0,c.width,c.height);sigDirty=false;saveDraft();renderSummary();toast("Assinatura limpa")};
 })();
 /* cartão imagem/PDF */
 function wrapText(x,text,maxW){const words=text.split(" ");const lines=[];let cur="";
