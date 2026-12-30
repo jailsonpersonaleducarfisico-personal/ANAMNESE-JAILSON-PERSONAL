@@ -108,6 +108,22 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:18px;line-he
 .topbtns button{background:rgba(255,255,255,.12);color:#fff;border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 14px;font-weight:700;cursor:pointer}
 @media print{body{background:#fff}.nav,header,.progressbox,.btn,.topbtns,footer,#toast{display:none!important}section.step{display:none!important}#printArea{display:block!important}}
 #printArea{display:none;white-space:pre-wrap;font-family:Georgia,serif;line-height:1.6;padding:24px}
+/* Pacote 1 — acessibilidade: alvo de toque mínimo de 48px */
+button,.btn,input,select,textarea,.pill,.chip,.check,.yn button,.topbtns button,.saveditem button,.linkbtn,#updateBar button{min-height:48px}
+button,.pill,.chip{min-width:48px}
+.check input{width:24px;height:24px;min-height:24px}
+.badge a{display:inline-flex;align-items:center;min-height:48px;padding:0 4px}
+:focus-visible{outline:3px solid #f59e0b;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+section h3{margin:22px 0 4px;font-size:18px}
+.parqalert{display:none;border-radius:16px;padding:14px;margin:14px 0;line-height:1.55;font-weight:700}
+.parqalert.on{display:block;background:#fef2f2;border:1.5px solid #dc2626;color:#7f1d1d}
+.parqalert.ok{display:block;background:#f0fdf4;border:1.5px solid #86efac;color:#14532d}
+.lgpdbox{background:#fffbeb;border:1px solid #fde68a;border-radius:16px;padding:6px 14px;margin:14px 0}
+.validityinfo{background:#eff6ff;border:1px solid #bfdbfe;border-radius:14px;padding:12px 14px;margin:12px 0;line-height:1.5;font-weight:700;color:#1e3a8a}
+.backupbox{border:1px solid var(--line);border-radius:16px;padding:14px;margin:14px 0;background:var(--soft)}
+.backupbox .sub{color:var(--mut);font-size:14px;line-height:1.5}
+.hidden{display:none!important}
 </style>
 </head>
 <body>
@@ -161,6 +177,10 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:18px;line-he
 <h2>2. Histórico de saúde</h2><p class="sub">Marque SIM ou NÃO. Se marcar SIM, detalhe para adaptar cargas e exercícios.</p>
 <div id="healthBox"></div>
 <div id="extraHealth"></div>
+<h3>🚨 PAR-Q — prontidão para atividade física</h3>
+<p class="sub">Responda com sinceridade. <b>Qualquer SIM é sinal de alerta</b> (red flag): avise o Jailson e considere avaliação/liberação médica antes de iniciar ou intensificar o treino.</p>
+<div id="parqBox"></div>
+<div id="parqAlert" class="parqalert" role="alert" aria-live="assertive"></div>
 <label class="f" for="dores">Dores ou limitações atuais <small>opcional</small></label>
 <textarea id="dores" rows="2" placeholder="Ex.: dor no ombro ao levantar peso, limitação no joelho…"></textarea>
 </section>
@@ -193,9 +213,18 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:18px;line-he
 <h2>6. Termo, privacidade e envio</h2><p class="sub">Confira, confirme e envie sua ficha para o Jailson.</p>
 <label class="check"><input type="checkbox" id="termo"><p><b>Declaro</b> que as informações acima são verdadeiras e estou ciente da importância de informar qualquer alteração no meu estado de saúde. *</p></label>
 <div class="err" data-err="termo">É preciso confirmar a declaração.</div>
-<label class="check"><input type="checkbox" id="lgpd"><p><b>Privacidade (LGPD):</b> autorizo o uso dos meus dados, inclusive de saúde, <b>somente pelo personal Jailson Silva</b> para montar e acompanhar meu treino. Nada é enviado para servidor: a ficha fica neste aparelho e só sai daqui quando eu compartilhar. *</p></label>
-<div class="err" data-err="lgpd">É preciso autorizar o uso dos dados.</div>
+<div class="lgpdbox">
+<p style="margin:12px 0 4px"><b>Privacidade (LGPD) — autorizações separadas</b></p>
+<p class="sub" style="margin:0 0 8px">Nada é enviado para servidor: a ficha fica neste aparelho e só sai daqui quando você compartilhar. Você pode revogar falando com o Jailson.</p>
+<label class="check"><input type="checkbox" id="lgpd"><p><b>Dados básicos e de contato *</b> — autorizo o personal Jailson Silva a usar meu nome, contato e objetivos <b>somente</b> para montar e acompanhar meu treino.</p></label>
+<div class="err" data-err="lgpd">É preciso autorizar o uso dos dados básicos e de contato.</div>
+<label class="check"><input type="checkbox" id="lgpdSaude"><p><b>Dados de saúde (sensíveis) *</b> — autorizo, em separado, o uso das minhas respostas de saúde e do PAR-Q <b>somente</b> para adaptar o treino com segurança.</p></label>
+<div class="err" data-err="lgpdSaude">É preciso autorizar, em separado, o uso dos dados de saúde.</div>
+<label class="check"><input type="checkbox" id="lgpdFoto"><p><b>Foto/depoimento (opcional)</b> — autorizo usar minha foto ou depoimento em divulgação. Não marcar não impede o treino.</p></label>
+<label class="check"><input type="checkbox" id="lgpdContato"><p><b>Novidades e ofertas (opcional)</b> — autorizo receber mensagens sobre novidades/ofertas. Não marcar não impede o treino.</p></label>
+</div>
 <div><label class="f" for="dataFicha">Data *</label><input id="dataFicha" type="date"></div>
+<div class="validityinfo" id="validityInfo" aria-live="polite"></div>
 <div><label class="f">Assinatura <small>opcional</small></label><div class="sigbox"><canvas id="sig" aria-label="Área para assinar com o dedo"></canvas></div><p class="sighint">Assine com o dedo na área acima, em largura total.</p><button type="button" class="linkbtn" id="btnClearSig">🧹 Limpar assinatura</button></div>
 <h2 style="margin-top:18px">Resumo da ficha</h2>
 <div class="summary" id="summary">Preencha as etapas para visualizar o resumo completo.</div>
@@ -206,7 +235,7 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:18px;line-he
 <button type="button" class="btn btn-ghost" id="btnCopy">📋 Copiar resumo em texto</button>
 </section>
 </form>
-<footer>Jailson Silva • Personal Trainer • <span id="crefFoot">CREF 8406-G/MA</span><br>anamnese-jailson-10</footer>
+<footer>Jailson Silva • Personal Trainer • <span id="crefFoot">CREF 8406-G/MA</span><br>anamnese-jailson-11</footer>
 </div>
 
 <div class="nav"><div class="navin">
@@ -217,15 +246,24 @@ footer{text-align:center;color:var(--mut);font-size:12px;margin-top:18px;line-he
 <div class="modal" id="savedModal"><div class="modalbox">
 <h2>📁 Fichas salvas neste aparelho</h2>
 <div id="savedList"></div>
+<div class="backupbox">
+<h3 style="margin:0 0 4px">🛡️ Backup das fichas</h3>
+<p class="sub">Exporte as fichas salvas e o rascunho atual num arquivo <b>.json</b> para guardar ou passar para outro aparelho. Contém dados de saúde — guarde em local seguro e não compartilhe publicamente. Importar <b>substitui</b> as fichas deste aparelho (com confirmação e opção de desfazer).</p>
+<button class="btn btn-dark" id="btnExportBackup" type="button">⬇️ Exportar backup (.json)</button>
+<label class="f" for="fileBackup">Importar backup (.json)</label>
+<input type="file" id="fileBackup" accept=".json,application/json" aria-label="Escolher arquivo de backup em JSON">
+<div id="backupMsg" aria-live="polite"></div>
+<button class="btn btn-ghost hidden" id="btnUndoImport" type="button">↩️ Desfazer última importação</button>
+</div>
 <button class="btn btn-ghost" id="btnNew" type="button">➕ Nova ficha</button>
 <button class="btn btn-dark" id="btnCloseSaved" type="button">Fechar</button>
 </div></div>
 
-<div id="toast"></div>
+<div id="toast" role="status" aria-live="polite"></div>
 <div id="printArea"></div>
 <script>
 "use strict";
-const VERSION="anamnese-jailson-10";
+const VERSION="anamnese-jailson-11";
 const $=id=>document.getElementById(id);
 const HEALTH=[
  {id:"hipertensao",label:"Hipertensão arterial",ph:"Ex.: controlada com medicação, picos de pressão…"},
@@ -237,6 +275,46 @@ const HEALTH=[
  {id:"articulacoes",label:"Lesões articulares (joelho, ombro, tornozelo…)",ph:"Ex.: condromalácia no joelho direito…"},
  {id:"cirurgias",label:"Cirurgias anteriores",ph:"Quais e quando?"},
  {id:"medicamentos",label:"Uso de medicamentos contínuos",ph:"Quais medicamentos?"}];
+const PARQ=[
+ {id:"parq_coracao",label:"Algum médico já disse que você tem um problema no coração e que só deve fazer atividade física supervisionada?",ph:"Detalhe o que o médico orientou…"},
+ {id:"parq_dor_peito_atividade",label:"Você sente dor no peito quando faz atividade física?",ph:"Quando acontece? Já avaliou?"},
+ {id:"parq_dor_peito_repouso",label:"No último mês, você sentiu dor no peito mesmo em repouso?",ph:"Detalhe quando e como foi…"},
+ {id:"parq_tontura",label:"Você perde o equilíbrio por tontura ou já perdeu a consciência/desmaiou?",ph:"Quando foi a última vez?"},
+ {id:"parq_osseo_articular",label:"Você tem problema ósseo ou articular que pode piorar com atividade física?",ph:"Qual articulação/osso?"},
+ {id:"parq_medicacao_pressao_coracao",label:"Você usa medicamento para pressão arterial ou para o coração?",ph:"Quais medicamentos?"},
+ {id:"parq_outro_motivo",label:"Você conhece algum outro motivo para não fazer atividade física?",ph:"Qual motivo?"}];
+/* PACOTE1-PURE-START — revisão 30d, red flags e backup (sem DOM, testável) */
+function isoLocalDateA(d){d=d||new Date();const p=n=>String(n).padStart(2,"0");return d.getFullYear()+"-"+p(d.getMonth()+1)+"-"+p(d.getDate())}
+function isISODateA(v){return /^\d{4}-\d{2}-\d{2}$/.test(String(v||""))&&!isNaN(new Date(v+"T12:00:00"))}
+function addDaysISOA(iso,days){if(!isISODateA(iso))return"";const d=new Date(iso+"T12:00:00");d.setDate(d.getDate()+days);return isoLocalDateA(d)}
+function revisao30(dataISO,hojeISO){
+  if(!isISODateA(dataISO))return null;
+  const hoje=isISODateA(hojeISO)?hojeISO:isoLocalDateA();
+  const revisaoAte=addDaysISOA(dataISO,30);
+  const diasRestantes=Math.round((new Date(revisaoAte+"T12:00:00")-new Date(hoje+"T12:00:00"))/86400000);
+  return{data:dataISO,revisaoAte,diasRestantes,vencida:diasRestantes<0,
+    texto:"Revisão do treino em até 30 dias: revisar/renovar até "+fmtDate(revisaoAte)+(diasRestantes<0?" · ⚠️ prazo vencido há "+Math.abs(diasRestantes)+" dia(s)":diasRestantes===0?" · ⚠️ vence hoje":" · faltam "+diasRestantes+" dia(s)")};
+}
+function redFlagsFrom(answers,parqItems,healthItems){
+  const a=answers||{};
+  const parq=(parqItems||[]).filter(it=>a[it.id]==="Sim").map(it=>it.label);
+  const criticos=["cardiacas","respiratorias","hipertensao"];
+  const saude=(healthItems||[]).filter(it=>criticos.includes(it.id)&&a[it.id]==="Sim").map(it=>it.label);
+  return{parq,saude,temAlerta:parq.length>0||saude.length>0};
+}
+function buildAnamneseBackup(dados,exportadoEm,versao){
+  return{formato:"jailson-backup",app:"anamnese-jailson",versao:versao||"",exportadoEm:exportadoEm||new Date().toISOString(),dados:dados||{}};
+}
+function validateAnamneseBackup(obj){
+  if(!obj||typeof obj!=="object"||Array.isArray(obj))return{ok:false,erro:"Arquivo não é um backup válido."};
+  if(obj.formato!=="jailson-backup"||obj.app!=="anamnese-jailson")return{ok:false,erro:"Este arquivo não é um backup da Anamnese Jailson."};
+  const d=obj.dados;
+  if(!d||typeof d!=="object"||Array.isArray(d))return{ok:false,erro:"Backup sem dados."};
+  if(d.fichas!==undefined&&!Array.isArray(d.fichas))return{ok:false,erro:"Backup com lista de fichas inválida."};
+  if(d.rascunho!==undefined&&d.rascunho!==null&&(typeof d.rascunho!=="object"||Array.isArray(d.rascunho)))return{ok:false,erro:"Backup com rascunho inválido."};
+  return{ok:true,counts:{fichas:(d.fichas||[]).length,rascunho:d.rascunho?1:0}};
+}
+/* PACOTE1-PURE-END */
 const FAMILY=[
  {id:"fam_cardiacas",label:"Doenças cardíacas"},
  {id:"fam_hipertensao",label:"Hipertensão"},
@@ -280,10 +358,24 @@ function buildQuestions(box,items,withDetail){
  });
 }
 buildQuestions($("healthBox"),HEALTH,true);
+buildQuestions($("parqBox"),PARQ,true);
 buildQuestions($("familyBox"),FAMILY,false);
 buildQuestions($("lifeBox"),LIFE,false);
 OBJECTIVES.forEach(o=>{const b=document.createElement("button");b.type="button";b.className="chip";b.textContent=o;b.onclick=()=>{objectives.has(o)?objectives.delete(o):objectives.add(o);b.classList.toggle("sel");hideErr("objetivos");saveDraft();renderSummary()};$("objBox").appendChild(b)});
 STEP_NAMES.forEach((n,i)=>{const b=document.createElement("button");b.type="button";b.className="pill";b.textContent=(i+1)+". "+n;b.onclick=()=>{if(i<step||validateStep(step,true))goTo(i)};$("pills").appendChild(b)});
+function updateParqAlert(){
+ const el=$("parqAlert");if(!el)return;
+ const f=redFlagsFrom(answers,PARQ,HEALTH);
+ const respondidas=PARQ.filter(it=>answers[it.id]).length;
+ el.className="parqalert";
+ if(f.temAlerta){el.classList.add("on");
+  el.innerHTML="🚨 <b>Sinal de alerta (red flag)</b>"+
+   (f.parq.length?"<br>PAR-Q com SIM em "+f.parq.length+" pergunta(s).":"")+
+   (f.saude.length?"<br>Atenção no histórico: "+f.saude.map(esc).join(", ")+".":"")+
+   "<br>Avise o Jailson e considere <b>avaliação/liberação médica antes de iniciar ou intensificar</b> o treino. Em dor no peito, falta de ar grave ou desmaio, procure atendimento.";
+ }else if(respondidas===PARQ.length){el.classList.add("ok");el.textContent="✅ PAR-Q sem SIM — nenhum sinal de alerta nas respostas. Continue informando qualquer mudança de saúde."}
+ else el.textContent="";
+}
 function showErr(id){const e=document.querySelector("[data-err='"+id+"']");if(e)e.classList.add("on");const f=$(id);if(f)f.classList.add("invalid")}
 function hideErr(id){const e=document.querySelector("[data-err='"+id+"']");if(e)e.classList.remove("on");const f=$(id);if(f)f.classList.remove("invalid")}
 function validateStep(s,silent){
@@ -296,11 +388,11 @@ function validateStep(s,silent){
   const p=num($("peso").value);if($("peso").value&&(!p||p<20||p>400))bad("peso");else hideErr("peso");
   const al=num($("altura").value);if($("altura").value&&(!al||al<80||al>250))bad("altura");else hideErr("altura");
  }
- if(s===1)HEALTH.forEach(it=>{const det=$("det_"+it.id);if(!answers[it.id]||(answers[it.id]==="Sim"&&det&&det.value.trim().length<2))bad(it.id);else hideErr(it.id)});
+ if(s===1)[...HEALTH,...PARQ].forEach(it=>{const det=$("det_"+it.id);if(!answers[it.id]||(answers[it.id]==="Sim"&&det&&det.value.trim().length<2))bad(it.id);else hideErr(it.id)});
  if(s===2)FAMILY.forEach(it=>{if(!answers[it.id])bad(it.id);else hideErr(it.id)});
  if(s===3)LIFE.forEach(it=>{if(!answers[it.id])bad(it.id);else hideErr(it.id)});
  if(s===4){if(objectives.size===0&&!$("objetivoOutro").value.trim())bad("objetivos");else hideErr("objetivos")}
- if(s===5){if(!$("termo").checked)bad("termo");else hideErr("termo");if(!$("lgpd").checked)bad("lgpd");else hideErr("lgpd")}
+ if(s===5){if(!$("termo").checked)bad("termo");else hideErr("termo");if(!$("lgpd").checked)bad("lgpd");else hideErr("lgpd");if(!$("lgpdSaude").checked)bad("lgpdSaude");else hideErr("lgpdSaude")}
  if(!ok&&!silent){const e=document.querySelector(".err.on");if(e)e.scrollIntoView({behavior:"smooth",block:"center"});toast("Falta preencher algo nesta etapa 🙂")}
  return ok;
 }
@@ -318,10 +410,10 @@ function collect(){
  const imc=imcCalc();
  return{nome:$("nome").value.trim(),nasc:$("nasc").value,idade:ageFrom($("nasc").value),sexo:$("sexo").value,fone:$("fone").value.trim(),
  peso:$("peso").value.trim(),altura:$("altura").value.trim(),imc:imc?imc.v.toFixed(1).replace(".",",")+" ("+imc.c+")":"",
- answers:{...answers},details:Object.fromEntries(HEALTH.map(it=>[it.id,($("det_"+it.id)||{}).value||""])),
+ answers:{...answers},details:Object.fromEntries([...HEALTH,...PARQ].map(it=>[it.id,($("det_"+it.id)||{}).value||""])),
  dores:$("dores").value.trim(),familiaOutro:$("familiaOutro").value.trim(),rotina:$("rotina").value.trim(),
  objetivos:[...objectives],objetivoOutro:$("objetivoOutro").value.trim(),diasTreino:$("diasTreino").value,
- termo:$("termo").checked,lgpd:$("lgpd").checked,data:$("dataFicha").value,assinou:sigDirty};
+ termo:$("termo").checked,lgpd:$("lgpd").checked,lgpdSaude:$("lgpdSaude").checked,lgpdFoto:$("lgpdFoto").checked,lgpdContato:$("lgpdContato").checked,data:$("dataFicha").value,assinou:sigDirty};
 }
 function summaryText(d){
  const L=[];L.push("FICHA DE ANAMNESE — JAILSON SILVA PERSONAL TRAINER");
@@ -330,6 +422,13 @@ function summaryText(d){
  L.push("Nascimento: "+fmtDate(d.nasc)+(d.idade!=null?" ("+d.idade+" anos)":"")+" • Sexo: "+(d.sexo||"—"));
  L.push("WhatsApp: "+(d.fone||"—"));
  if(d.peso||d.altura)L.push("Peso: "+(d.peso||"—")+" kg • Altura: "+(d.altura||"—")+" cm"+(d.imc?" • IMC: "+d.imc:""));
+ const flags=redFlagsFrom(d.answers,PARQ,HEALTH);
+ L.push("");L.push("⚠️ ALERTAS / PAR-Q (red flags)");
+ if(flags.temAlerta){
+  if(flags.parq.length)L.push("🚨 PAR-Q com SIM ("+flags.parq.length+"): avaliação/liberação médica antes de iniciar ou intensificar.");
+  if(flags.saude.length)L.push("🚨 Atenção no histórico: "+flags.saude.join(", ")+".");
+ }else L.push("✅ PAR-Q sem SIM — nenhum sinal de alerta nas respostas.");
+ PARQ.forEach(it=>{L.push("• PAR-Q — "+it.label+" "+(d.answers[it.id]||"—")+(d.answers[it.id]==="Sim"&&d.details[it.id]?" — "+d.details[it.id]:""))});
  L.push("");L.push("2) HISTÓRICO DE SAÚDE");
  HEALTH.forEach(it=>{L.push("• "+it.label+": "+(d.answers[it.id]||"—")+(d.answers[it.id]==="Sim"&&d.details[it.id]?" — "+d.details[it.id]:""))});
  if(d.dores)L.push("• Dores/limitações atuais: "+d.dores);
@@ -344,11 +443,17 @@ function summaryText(d){
  if(d.diasTreino)L.push("• Dias de treino/semana: "+d.diasTreino);
  L.push("");L.push("6) TERMO E PRIVACIDADE");
  L.push("• Declaração de veracidade: "+(d.termo?"confirmada":"pendente"));
- L.push("• Uso dos dados só pelo personal (LGPD): "+(d.lgpd?"autorizado":"pendente"));
+ L.push("• LGPD dados básicos/contato: "+(d.lgpd?"autorizado":"pendente"));
+ L.push("• LGPD dados de saúde (separado): "+(d.lgpdSaude?"autorizado":"pendente"));
+ L.push("• LGPD foto/depoimento (opcional): "+(d.lgpdFoto?"autorizado":"não autorizado"));
+ L.push("• LGPD novidades/ofertas (opcional): "+(d.lgpdContato?"autorizado":"não autorizado"));
+ const rev=revisao30(d.data);
  L.push("• Data: "+fmtDate(d.data)+" • Assinatura digital: "+(d.assinou?"sim":"não"));
+ if(rev)L.push("• 📅 "+rev.texto);
  return L.join("\n");
 }
-function renderSummary(){$("summary").textContent=summaryText(collect())}
+function updateValidityInfo(){const el=$("validityInfo");if(!el)return;const rev=revisao30($("dataFicha").value);el.textContent=rev?"📅 "+rev.texto+".":"📅 Informe a data para ver a revisão em 30 dias."}
+function renderSummary(){$("summary").textContent=summaryText(collect());updateParqAlert();updateValidityInfo()}
 </script>
 <script>
 function saveDraft(){try{localStorage.setItem(DRAFT_KEY,JSON.stringify({...collect(),step}))}catch(e){}}
@@ -358,9 +463,9 @@ function applyData(d){
  $("peso").value=d.peso||"";$("altura").value=d.altura||"";$("dores").value=d.dores||"";
  $("familiaOutro").value=d.familiaOutro||"";$("rotina").value=d.rotina||"";
  $("objetivoOutro").value=d.objetivoOutro||"";$("diasTreino").value=d.diasTreino||"";
- $("termo").checked=!!d.termo;$("lgpd").checked=!!d.lgpd;$("dataFicha").value=d.data||new Date().toISOString().slice(0,10);
- Object.assign(answers,d.answers||{});
- [...HEALTH,...FAMILY,...LIFE].forEach(it=>{
+ $("termo").checked=!!d.termo;$("lgpd").checked=!!d.lgpd;$("lgpdSaude").checked=!!d.lgpdSaude;$("lgpdFoto").checked=!!d.lgpdFoto;$("lgpdContato").checked=!!d.lgpdContato;$("dataFicha").value=d.data||new Date().toISOString().slice(0,10);
+ Object.keys(answers).forEach(k=>delete answers[k]);Object.assign(answers,d.answers||{}); /* não vaza PAR-Q/saúde de outra ficha */
+ [...HEALTH,...PARQ,...FAMILY,...LIFE].forEach(it=>{
   const q=$("q_"+it.id);if(!q)return;
   q.querySelectorAll(".yn button").forEach(b=>{b.className=b.dataset.v===answers[it.id]?(b.dataset.v==="Sim"?"sel-sim":"sel-nao"):""});
   const det=$("det_"+it.id);if(det){det.value=(d.details||{})[it.id]||"";det.classList.toggle("on",answers[it.id]==="Sim")}
@@ -379,6 +484,9 @@ function updateDerived(){
 });
 $("termo").onchange=()=>{hideErr("termo");saveDraft();renderSummary()};
 $("lgpd").onchange=()=>{hideErr("lgpd");saveDraft();renderSummary()};
+$("lgpdSaude").onchange=()=>{hideErr("lgpdSaude");saveDraft();renderSummary()};
+$("lgpdFoto").onchange=()=>{saveDraft();renderSummary()};
+$("lgpdContato").onchange=()=>{saveDraft();renderSummary()};
 $("fone").addEventListener("input",e=>{let d=e.target.value.replace(/\D/g,"").slice(0,11);
  e.target.value=d.length>6?"("+d.slice(0,2)+") "+d.slice(2,d.length>10?7:6)+"-"+d.slice(d.length>10?7:6):d.length>2?"("+d.slice(0,2)+") "+d.slice(2):d});
 /* assinatura — largura total, resolução pelo DPR, sem deformar o traço */
@@ -484,7 +592,7 @@ $("btnWhats").onclick=()=>{if(!validAll())return;
 $("btnCopy").onclick=async()=>{try{await navigator.clipboard.writeText(summaryText(collect()));toast("Resumo copiado ✅")}catch(e){toast("Não foi possível copiar")}};
 function getFichas(){try{return JSON.parse(localStorage.getItem(FICHAS_KEY)||"[]")}catch(e){return[]}}
 function saveFicha(notify=true){const d=collect();if(!d.nome){toast("Informe o nome do aluno");goTo(0);return}
- const arr=getFichas();arr.unshift({...d,savedAt:new Date().toISOString()});
+ const arr=getFichas();const rev=revisao30(d.data);arr.unshift({...d,savedAt:new Date().toISOString(),revisaoAte:rev?rev.revisaoAte:""});
  try{localStorage.setItem(FICHAS_KEY,JSON.stringify(arr.slice(0,50)))}catch(e){}
  updateSavedCount();if(notify)toast("Ficha salva neste aparelho ✅")}
 $("btnSave").onclick=()=>{if(validAll())saveFicha()};
@@ -492,7 +600,8 @@ function updateSavedCount(){const n=getFichas().length;$("savedCount").textConte
 function renderSaved(){const arr=getFichas();const box=$("savedList");
  box.innerHTML=arr.length?"":"<p style='color:#64748b'>Nenhuma ficha salva ainda.</p>";
  arr.forEach((f,i)=>{const div=document.createElement("div");div.className="saveditem";
-  div.innerHTML="<div><b>"+esc(f.nome||"Aluno")+"</b><br><small>"+fmtDate(f.data)+" • "+esc(f.fone||"")+"</small></div>";
+  const rev=revisao30(f.data);const flags=redFlagsFrom(f.answers,PARQ,HEALTH);
+  div.innerHTML="<div><b>"+esc(f.nome||"Aluno")+"</b><br><small>"+fmtDate(f.data)+" • "+esc(f.fone||"")+(rev?"<br>📅 revisar até "+fmtDate(rev.revisaoAte)+(rev.vencida?" ⚠️ vencida":""):"")+(flags.temAlerta?"<br>🚨 PAR-Q/alerta de saúde":"")+"</small></div>";
   const b1=document.createElement("button");b1.textContent="Abrir";b1.style.background="#dc2626";b1.style.color="#fff";
   b1.onclick=()=>{applyData(f);$("savedModal").classList.remove("on");goTo(5);toast("Ficha carregada")};
   const b2=document.createElement("button");b2.textContent="Apagar";b2.style.background="#fee2e2";
@@ -503,6 +612,52 @@ $("btnSaved").onclick=()=>{renderSaved();$("savedModal").classList.add("on")};
 $("btnCloseSaved").onclick=()=>$("savedModal").classList.remove("on");
 $("btnNew").onclick=()=>{localStorage.removeItem(DRAFT_KEY);location.reload()};
 $("btnDiscardDraft").onclick=()=>{localStorage.removeItem(DRAFT_KEY);location.reload()};
+/* backup export/import (.json, só neste aparelho) */
+const BACKUP_UNDO_KEY="anamneseJailsonBackupAntesImportar";
+function backupMsg(html,err){$("backupMsg").innerHTML="<div class='"+(err?"err on":"imc")+"' style='display:block'>"+html+"</div>"}
+function updateUndoBtn(){$("btnUndoImport").classList.toggle("hidden",!localStorage.getItem(BACKUP_UNDO_KEY))}
+async function exportBackup(){
+ const backup=buildAnamneseBackup({fichas:getFichas(),rascunho:collect()},new Date().toISOString(),VERSION);
+ const name="anamnese-jailson-backup-"+isoLocalDateA()+".json";
+ try{const shared=await shareFile(new Blob([JSON.stringify(backup,null,2)],{type:"application/json"}),name,"Backup Anamnese Jailson");
+  backupMsg("✅ Backup "+(shared?"pronto para guardar":"baixado")+" ("+name+"): "+backup.dados.fichas.length+" ficha(s) + rascunho atual. Guarde em local seguro — contém dados de saúde.");
+ }catch(e){if(e.name!=="AbortError")backupMsg("⚠️ Não foi possível exportar o backup.",true)}
+}
+function snapshotRawA(){return{[FICHAS_KEY]:localStorage.getItem(FICHAS_KEY),[DRAFT_KEY]:localStorage.getItem(DRAFT_KEY)}}
+function restoreRawA(o){Object.entries(o||{}).forEach(([k,v])=>{if(v===null||v===undefined)localStorage.removeItem(k);else localStorage.setItem(k,v)})}
+async function importBackupFile(f){
+ try{
+  if(!f)return;
+  if(f.size>5*1024*1024)throw new Error("Arquivo maior que 5 MB — não parece um backup deste app.");
+  let obj;try{obj=JSON.parse(await f.text())}catch(e){throw new Error("Arquivo inválido: não é um JSON de backup.")}
+  const v=validateAnamneseBackup(obj);if(!v.ok)throw new Error(v.erro);
+  const quando=obj.exportadoEm?new Date(obj.exportadoEm).toLocaleString("pt-BR"):"data não informada";
+  if(!confirm("Importar este backup?\n\nExportado em: "+quando+"\n"+v.counts.fichas+" ficha(s)"+(v.counts.rascunho?" + rascunho":"")+"\n\nIsso SUBSTITUI as fichas salvas neste aparelho. Você poderá desfazer logo depois.")){backupMsg("Importação cancelada — nada foi alterado.");return}
+  const antes=snapshotRawA();
+  try{
+   localStorage.setItem(BACKUP_UNDO_KEY,JSON.stringify(antes));
+   localStorage.setItem(FICHAS_KEY,JSON.stringify((obj.dados.fichas||[]).slice(0,50)));
+   if(obj.dados.rascunho)localStorage.setItem(DRAFT_KEY,JSON.stringify(obj.dados.rascunho));
+   else localStorage.removeItem(DRAFT_KEY);
+  }catch(e){restoreRawA(antes);throw new Error("Não coube na memória do aparelho — importação desfeita, dados anteriores mantidos.")}
+  updateSavedCount();renderSaved();updateUndoBtn();
+  if(obj.dados.rascunho){applyData(obj.dados.rascunho);saveDraft()}
+  backupMsg("✅ Backup importado: <b>"+v.counts.fichas+" ficha(s)</b>"+(v.counts.rascunho?" + rascunho carregado":"")+". Se foi engano, toque em <b>Desfazer última importação</b>.");
+  toast("Backup importado ✅");
+  if(!obj.dados.rascunho)setTimeout(()=>location.reload(),600);
+ }catch(e){backupMsg("⚠️ "+esc(e.message||"Não foi possível importar."),true)}
+ finally{$("fileBackup").value=""}
+}
+$("btnExportBackup").onclick=exportBackup;
+$("fileBackup").addEventListener("change",e=>importBackupFile(e.target.files[0]));
+$("btnUndoImport").onclick=()=>{
+ try{const antes=JSON.parse(localStorage.getItem(BACKUP_UNDO_KEY)||"null");if(!antes)return;
+  restoreRawA(antes);localStorage.removeItem(BACKUP_UNDO_KEY);updateSavedCount();renderSaved();updateUndoBtn();
+  backupMsg("↩️ Importação desfeita — dados anteriores restaurados. Recarregando…");toast("Dados anteriores restaurados ↩️");
+  setTimeout(()=>location.reload(),600);
+ }catch(e){backupMsg("⚠️ Não foi possível desfazer.",true)}
+};
+updateUndoBtn();
 /* init */
 $("dataFicha").value=new Date().toISOString().slice(0,10);updateSavedCount();
 try{const draft=JSON.parse(localStorage.getItem(DRAFT_KEY)||"null");

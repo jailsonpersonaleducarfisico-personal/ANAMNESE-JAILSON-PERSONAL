@@ -1,1 +1,1 @@
-{"version": "anamnese-jailson-10", "notes": ["Sem codigo da ficha: compartilhar imagem/PDF/WhatsApp"]}
+{"version": "anamnese-jailson-11", "notes": ["PAR-Q completo com red flags: qualquer SIM gera alerta na tela e no resumo/imagem/PDF/WhatsApp", "LGPD separado: dados basicos, dados de saude (obrigatorios) e foto/contato opcionais", "Revisao do treino em ate 30 dias a partir da data da ficha, com aviso de vencida", "Backup export/import em JSON (fichas e rascunho) com confirmacao e desfazer", "Acessibilidade: alvo de toque minimo de 48px e foco visivel"]}
